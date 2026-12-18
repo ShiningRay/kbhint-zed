@@ -1,0 +1,8 @@
+[
+  {
+    "label": "kbhint: Toggle HUD",
+    "command": "open -a KBHintZed",
+    "reveal": "never",
+    "hide": "always"
+  }
+]

@@ -1,0 +1,9 @@
+// Merge into ~/.config/zed/keymap.json
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "alt-cmd-k": ["task::Spawn", { "task_name": "kbhint: Toggle HUD" }]
+    }
+  }
+]
