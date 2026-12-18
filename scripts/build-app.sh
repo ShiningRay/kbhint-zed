@@ -61,5 +61,10 @@ if [[ -f "$ICON_SRC" ]]; then
   iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 fi
 
-codesign --force --sign - "$APP" >/dev/null 2>&1 || true
+IDENTITY="${SIGN_IDENTITY:-}"
+if [[ -n "$IDENTITY" ]]; then
+  codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
+else
+  codesign --force --sign - "$APP" >/dev/null 2>&1 || true
+fi
 echo "built $APP"

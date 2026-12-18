@@ -37,14 +37,38 @@ Zed 的扩展 API（`zed_extension_api`）只允许扩展提供语言、主题�
   - **输入监听（Input Monitoring）**：读取全局按键、实时模式推断与按键高亮所需。
   - **辅助功能（Accessibility）**：点按键帽向 Zed 重放按键所需。
 
-## 构建与安装
+## 安装
+
+### 从 GitHub Releases 安装
+
+1. 下载 `kbhint-zed-0.1.0-macos.zip` 与 `.sha256`，校验后解压。
+2. 把 `KBHintZed.app` 拖进 `~/Applications`。
+3. 首次启动若被 Gatekeeper 拦截（未公证的 Developer ID 应用）：
+
+   ```bash
+   xattr -dr com.apple.quarantine ~/Applications/KBHintZed.app
+   open ~/Applications/KBHintZed.app
+   ```
+
+   或在「系统设置 → 隐私与安全性」里点「仍要打开」。
+
+### 从源码构建
 
 ```bash
 ./scripts/build-app.sh        # 生成 build/KBHintZed.app
 ./scripts/install.sh          # 安装到 ~/Applications 并启动
+./scripts/package.sh          # 生成 dist/ 下的 release zip 与校验和
 ```
 
 也可以直接 `swift run kbhint-zed` 从终端运行。
+
+发布签名可用环境变量控制：
+
+```bash
+SIGN_IDENTITY="Developer ID Application: …" ./scripts/package.sh
+```
+
+不设置时使用 ad-hoc 签名。
 
 ## 在 Zed 中接入
 
