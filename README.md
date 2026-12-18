@@ -41,6 +41,8 @@ Zed 的扩展 API（`zed_extension_api`）只允许扩展提供语言、主题�
 
 ### 从 GitHub Releases 安装
 
+发布页：<https://github.com/ShiningRay/kbhint-zed/releases>
+
 1. 下载 `kbhint-zed-0.1.0-macos.zip` 与 `.sha256`，校验后解压。
 2. 把 `KBHintZed.app` 拖进 `~/Applications`。
 3. 首次启动若被 Gatekeeper 拦截（未公证的 Developer ID 应用）：
